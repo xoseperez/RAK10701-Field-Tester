@@ -1,6 +1,12 @@
 ## Getting started
 
-### **Step 1. Add the RAKwireless RUI nRF Boards**
+### With PlatformIO
+
+Run `pio run -t upload` at the top of the repository, where `platformio.ini` is. PlatformIO installs RUI3 and the libraries on the first build; see [Building with PlatformIO](../../README.md#building-with-platformio).
+
+### With the Arduino IDE
+
+#### **Step 1. Add the RAKwireless RUI nRF Boards**
 
 1. Open your Arduino IDE, click on **File** > **Preferences**, and copy below url to **Additional Boards Manager URLs**:
 
@@ -8,23 +14,25 @@
 
 2. Click on **Tools** > **Board** > **Board Manager** and Search **RAKwireless RUI nRF Boards** in the Boards Manager.
 
-3. Install version v3.5.1.
+3. Install version 4.3.0, the one the PlatformIO build uses.
 
-### **Step 2. Copy library files (obselete)**
+#### **Step 2. Install the GNSS library**
 
-1. The required library files are integrated in the source code folder. It is no longer required to manually copy the files!
+1. Click on **Sketch** > **Include Library** > **Manage Libraries** and install version 2.0.7 of **SparkFun u-blox GNSS Arduino Library**, the one the PlatformIO build uses.
 
-### **Step 3. Select your board and port**
+   The other libraries are in the source code folder, under `Src/libraries`: there is nothing to copy.
+
+#### **Step 3. Select your board and port**
 
 1. You'll need to select the entry in the **Tools > Board** menu that corresponds to your Arduino. Selecting the **WisBlock Core RAK4631 Board**.
 
-   Select the serial device of the RAK4631 Board from the **Tools -> Port** menu. This is likely to be COM3 or higher (**COM1** and **COM2** are usually reserved for hardware serial ports). To find out, you can disconnect your **Feild Tester** and re-open the menu; the entry that disappears should be the Arduino board. Reconnect the board and select that serial port.
+   Select the serial device of the RAK4631 Board from the **Tools -> Port** menu. This is likely to be COM3 or higher (**COM1** and **COM2** are usually reserved for hardware serial ports). To find out, you can disconnect your **Field Tester** and re-open the menu; the entry that disappears should be the Arduino board. Reconnect the board and select that serial port.
 
    **Note:**
 
    For Mac User, it will be something like `/dev/cu.usbmodem141401`
 
-### **Step 4. Upload the program**
+#### **Step 4. Upload the program**
 
 1. Now, simply click the **Upload** button in the environment. Wait a few seconds and if the upload is successful, the message **Done uploading.** will appear in the status bar.
 

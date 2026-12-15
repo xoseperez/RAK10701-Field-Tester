@@ -19,12 +19,12 @@ With a LoRaWAN Field Tester , it is now easy to investigate whether the required
 
 ## _Important_
 
-### :exclamation: _**This source code is based on RAKwireless RUI3 V4.1.1. Please check the RUI3 documentation how to install the RUI3 BSP's**_    
+### :exclamation: _**PlatformIO installs the RUI3 version this source code needs by itself (see [Building with PlatformIO](#building-with-platformio)). To build it with the Arduino IDE instead, see the [README file for the sources](./RAK10701-P-L.v1.1.2/RAK10701-P-L.v1.1.2/README.md).**_
 ### If you need to compile the source code with an older RUI3 version, the branch [RAK10701-P-L.v1.0.6](https://github.com/RAKWireless/RAK10701-Field-Tester/tree/RAK10701-P-L.v1.0.6) is compatible with RUI3 versions 4.1.0 and older. :exclamation:
 
-### :collision: _**Some libraries used in this application are changed to work with RUI3. To make compilation easier, the required libraries are included in the source code in the folder `Src/libraries`. This way it is not required to install the libraries manually.**_ :collision:
+### :collision: _**Some libraries used in this application are changed to work with RUI3. To make compilation easier, the required libraries are included in the source code in the folder `Src/libraries`. This way it is not required to install the libraries manually, except the SparkFun u-blox GNSS library: PlatformIO installs it by itself, and in the Arduino IDE it comes from the Library Manager.**_ :collision:
 
-:exclamation: If using VSC & ArduinoCLI, the arduino.json file and a past-compilation Python script will copy the resulted files into the _**Firmware**_ folder.
+:exclamation: If using VSC & ArduinoCLI, the arduino.json file and a post-compilation Python script will copy the resulted files into the _**Firmware**_ folder.
 
 ----
 
@@ -38,7 +38,7 @@ This folder has the source files
 
 ## Building with PlatformIO
 
-The firmware builds with [PlatformIO](https://platformio.org) and RAKwireless's [RUI3 platform](https://github.com/RAKWireless/platform-rakwireless-rui3), from the `platformio.ini` at the top of this repository. The first build downloads the platform, the RUI3 BSP (RUI3 4.3.0) and the GNSS library; there is nothing else to install.
+The firmware builds with [PlatformIO](https://platformio.org) and RAKwireless's [RUI3 platform](https://github.com/RAKWireless/platform-rakwireless-rui3), from the `platformio.ini` at the top of this repository. The first build downloads the platform, the RUI3 BSP and the GNSS library; there is nothing else to install.
 
 ```bash
 pio run                  # build
