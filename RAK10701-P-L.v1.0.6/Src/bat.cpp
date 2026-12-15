@@ -6,6 +6,17 @@ void batInit()
   BAT_LOG("INIT");
 }
 
+uint8_t batReadPercent(void)
+{
+  // 540 (about 3.4V) is the last reading batRead() accepts: below it the
+  // device drops into low-power mode and stops sending. Starting the scale
+  // any lower means the last reported level is never 0%, but about 20%.
+  // 650 is about 4.1V.
+  int adcValue = analogRead(AIN_PIN);
+  int output = map(adcValue, 540, 650, 0, 100);
+  return constrain(output, 0, 100);
+}
+
 uint8_t batRead(void)
 { 
   int adcValue ;

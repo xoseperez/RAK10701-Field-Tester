@@ -2,6 +2,7 @@
 #include <Wire.h> //Needed for I2C to GNSS
 #include <SparkFun_u-blox_GNSS_Arduino_Library.h> //http://librarymanager/All#SparkFun_u-blox_GNSS
 #include "../Inc/gps.h"
+#include "../Inc/bat.h"
 
 SFE_UBLOX_GNSS GNSS;
 
@@ -165,6 +166,9 @@ void gpsRead()
 			gpsDate.frameDate[7]   = ((int)((float)gpsDate.altitude / 1000 + 1000)) & 0xFF;
 			gpsDate.frameDate[8]   = (uint8_t)gpsDate.hdop / 10;
 			gpsDate.frameDate[9]   = gpsDate.sats;
+      #if SEND_PORT == 11
+      gpsDate.frameDate[10]  = batReadPercent();
+      #endif
 			
 			//g_solution_data.addGNSS_T(latitude, longitude, altitude, accuracy, satellites);
 			gpsDate.diplayState = true;
@@ -227,6 +231,9 @@ void gpsRead(void)
   gpsDate.frameDate[7]   = ((gpsDate.altitude / 1000 + 1000)) & 0xFF;
   gpsDate.frameDate[8]   = (uint8_t)gpsDate.hdop / 10;
   gpsDate.frameDate[9]   = gpsDate.sats;
+  #if SEND_PORT == 11
+  gpsDate.frameDate[10]  = batReadPercent();
+  #endif
   
   //g_solution_data.addGNSS_T(latitude, longitude, altitude, accuracy, satellites);
 }

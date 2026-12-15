@@ -86,10 +86,15 @@ void recvCallback(SERVICE_LORA_RECEIVE_T * data)
 	}
 	if ((data->Port != 2) && (data->Port != 12)) return;
 
+	// Port 2 replies are 6 bytes and port 12 replies 8: a shorter one would be
+	// read past its end and shown as if it were a real measurement.
+	if (data->BufferSize < ((data->Port == 2) ? 6 : 8)) return;
+
 	int16_t min_rssi = data->Buffer[1] - 200;
 	int16_t max_rssi = data->Buffer[2] - 200;
-	int16_t min_distance;
-	int16_t max_distance;
+	// Wider than the int16_t the history keeps: 10m steps reach 655km.
+	int min_distance;
+	int max_distance;
 	uint16_t num_gateways;
 	if (data->Port == 2)
 	{
@@ -103,7 +108,13 @@ void recvCallback(SERVICE_LORA_RECEIVE_T * data)
 		max_distance = 10 * (data->Buffer[5] * 256 + data->Buffer[6]);
 		num_gateways = data->Buffer[7];
 	}
-	
+
+	// The history and the display hold int16_t metres and top out at 32km. Cap
+	// before narrowing, or anything past 32,767m wraps around: 40km would show
+	// as 0m and 70km as 4,464m.
+	if (min_distance > 32000) min_distance = 32000;
+	if (max_distance > 32000) max_distance = 32000;
+
 	addHotspotsDate(&hotspotsDate , num_gateways);
 	addRssiDate(&rssiDate,max_rssi,min_rssi);
 	addDistanceDate(&distanceDate,max_distance,min_distance);

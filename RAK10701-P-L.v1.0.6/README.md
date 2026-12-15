@@ -55,6 +55,28 @@
 
 ​	The distance is calculated from the GPS position and the hotspot position returned by console meta-data. Under 250m value is 250m, over 32km value is 32km. 0 is considered as invalid response
 
+3. With `SEND_PORT` set to 11 in `Inc/common.h` (the default in this version) the uplink goes to port 11, with the battery level appended to the port 1 frame, and the backend replies on port 12 with distances in 10m steps.
+
+   **uplink format on port 11:**
+
+| Byte    | Usage                                                         |
+| ------- | ------------------------------------------------------------- |
+| `0 - 9` | Same as port 1                                                |
+| `10`    | Battery level in % (0 = level at which the device shuts down) |
+
+   **downlink response format on port 12:**
+
+| Byte    | Usage                                |
+| ------- | ------------------------------------ |
+| `0`     | Sequence ID % 255                    |
+| `1`     | Min Rssi + 200 (160 = -40dBm)        |
+| `2`     | Max Rssi + 200 (160 = -40dBm)        |
+| `3 - 4` | Min Distance step 10m, MSB first     |
+| `5 - 6` | Max Distance step 10m, MSB first     |
+| `7`     | Seen hotspot                         |
+
+   The device shows any distance over 32km as 32km, on both ports. Replies shorter than 6 bytes on port 2 or 8 bytes on port 12 are ignored.
+
 ​	The following integration and payload transformation allows to decode the gps position and report is to mapper. Thank you Seb for the contribution.
 
 ​	**Dicovery uplink format on port 3 (no ack):**
@@ -92,7 +114,7 @@
 function Decoder(bytes, port) { 
   var decoded = {};
   // avoid sending Downlink ACK to integration (Cargo)
-  if (port === 1) {
+  if ((port === 1) || (port === 11)) {
     var lonSign = (bytes[0]>>7) & 0x01 ? -1 : 1;
     var latSign = (bytes[0]>>6) & 0x01 ? -1 : 1;
     
@@ -122,6 +144,10 @@ function Decoder(bytes, port) {
     } else {
       decoded.error = "Need more GPS precision (hdop must be <"+maxHdop+
         " & sats must be >= "+minSats+") current hdop: "+hdop+" & sats:"+sats;
+    }
+    // battery level is only sent on port 11
+    if (port === 11) {
+      decoded.batt = bytes[10];
     }
     return decoded;
   }

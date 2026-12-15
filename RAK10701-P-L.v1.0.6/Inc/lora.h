@@ -3,8 +3,7 @@
 
 #include "common.h"
 
-//#define SEND_PORT					1
-#define SEND_PORT					11 // HIGH RESOLUTION RESPONSE (10m steps gateway distance instead of 250m steps)
+// SEND_PORT is defined in common.h: the uplink frame size depends on it.
 #define CONFIRM_MESSAGE		1
 #define RETRY_TIMES				2
 

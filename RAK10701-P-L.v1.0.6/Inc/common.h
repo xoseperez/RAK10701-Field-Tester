@@ -4,7 +4,7 @@
 #include <Arduino.h>
 
 #define MODEL				"Field Tester"
-#define VERSION     "Version: v1.0.6"
+#define VERSION     "Version: v1.0.6x"
 
 #define APP_DEBUG   0
 
@@ -155,9 +155,28 @@ typedef struct
 }snrDate_t;
 
 /*
+ * @brief Uplink port, which also selects the uplink frame layout.
+ *  1: 10-byte frame, the backend replies on port 2 with distances in 250m steps.
+ * 11: same frame plus the battery level as an 11th byte, the backend replies
+ *     on port 12 with distances in 10m steps.
+ * It lives here rather than in lora.h because FRAMESIZE depends on it and this
+ * header is always read first: defined in lora.h it would arrive too late and
+ * the frame size would silently ignore it.
+ */
+//#define SEND_PORT  1
+#define SEND_PORT  11
+
+/*
  * @brief GPS data struct.
  */
+#if SEND_PORT == 1
 #define FRAMESIZE  10
+#elif SEND_PORT == 11
+#define FRAMESIZE  11
+#else
+#error "SEND_PORT must be 1 or 11"
+#endif
+
 typedef struct
 {
 	uint8_t state;		
@@ -183,12 +202,13 @@ typedef struct
   char *    lastNMEA;       // Last NMEA String received
   uint64_t  encodePosition; // Compact encoding of the current position
   
-/* @brief The following Frame format are used: uplink format on port 1
+/* @brief The following Frame format are used: uplink format on port 1 and 11
  * Byte Usage
  * 0 - 5  GSP position see here for details. Decoding see below
  * 6 - 7  Altitude in meters + 1000m ( 1100 = 100m )
  * 8      HDOP * 10 (11 = 1.1)
  * 9      Sats in view
+ * 10     Battery level in % (port 11 only)
 */
   uint8_t   frameDate[FRAMESIZE];   // Frame format: https://github.com/disk91/WioLoRaWANFieldTester/blob/master/doc/DEVELOPMENT.md
 }gpsDate_t;

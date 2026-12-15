@@ -10,5 +10,6 @@
 
 void batInit();
 uint8_t batRead(void);
+uint8_t batReadPercent(void);
 
 #endif
