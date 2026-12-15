@@ -1,2 +1,7 @@
-RAK10701-P-L.v1.0.6/.vscode
-RAK10701-P-L.v1.0.6/build
+# Ignore all hidden files by default except .gitignore
+.*
+!.gitignore
+
+# Ignore agent files
+AGENTS.md
+CLAUDE.md
