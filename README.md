@@ -36,6 +36,20 @@ This folder has the source files
 
 ----
 
+## Building with PlatformIO
+
+The firmware builds with [PlatformIO](https://platformio.org) and RAKwireless's [RUI3 platform](https://github.com/RAKWireless/platform-rakwireless-rui3), from the `platformio.ini` at the top of this repository. The first build downloads the platform, the RUI3 BSP (RUI3 4.3.0) and the GNSS library; there is nothing else to install.
+
+```bash
+pio run                  # build
+pio run -t upload        # build and upload over the Field Tester's USB port
+pio device monitor       # serial console at 115200 baud
+```
+
+The images are written to `.pio/build/rak4631/`: `firmware.hex`, and `firmware.zip`, the package for Nordic serial DFU updates.
+
+----
+
 # Documentation
 
 You can find more information in the [README file for the sources](./RAK10701-P-L.v1.1.2//RAK10701-P-L.v1.1.2/README.md) 

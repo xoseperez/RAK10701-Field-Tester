@@ -1,4 +1,4 @@
-#include "../src/libraries/_FT6336U.h"
+#include "../Src/libraries/_FT6336U.h"
 #include "../Inc/bmp.h"
 #include "../Inc/tp.h"
 #include "../Inc/tft.h"

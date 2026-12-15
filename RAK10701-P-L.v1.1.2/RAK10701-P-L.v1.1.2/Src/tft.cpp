@@ -10,7 +10,7 @@
 #include "../Inc/gps.h"
 #include "../Inc/pwm.h"
 #include "../Inc/tp.h"
-#include "../src/libraries/_qrcode.h"
+#include "../Src/libraries/_qrcode.h"
 
 Adafruit_ST7789 tft = Adafruit_ST7789(CS, DC, RST);
 

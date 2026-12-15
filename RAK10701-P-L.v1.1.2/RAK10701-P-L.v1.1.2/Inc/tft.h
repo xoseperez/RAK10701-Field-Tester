@@ -2,8 +2,8 @@
 #define __TFT_H__
 
 #include "common.h"
-#include "../src/libraries/_Adafruit_ST7789.h" // Click here to get the library: http://librarymanager/All#Adafruit_ST7789
-#include "../src/libraries/_Adafruit_GFX.h"	   // Click here to get the library: http://librarymanager/All#Adafruit_GFX
+#include "../Src/libraries/_Adafruit_ST7789.h" // Click here to get the library: http://librarymanager/All#Adafruit_ST7789
+#include "../Src/libraries/_Adafruit_GFX.h"	   // Click here to get the library: http://librarymanager/All#Adafruit_GFX
 #include <SPI.h>
 
 #define BL WB_IO3

@@ -1,6 +1,6 @@
-#include "../src/libraries/_Adafruit_GFX.h"	   // Click here to get the library: http://librarymanager/All#Adafruit_GFX
-#include "../src/libraries/_Adafruit_ST7789.h" // Click here to get the library: http://librarymanager/All#Adafruit_ST7789
-#include "../src/libraries/_FT6336U.h"
+#include "../Src/libraries/_Adafruit_GFX.h"	   // Click here to get the library: http://librarymanager/All#Adafruit_GFX
+#include "../Src/libraries/_Adafruit_ST7789.h" // Click here to get the library: http://librarymanager/All#Adafruit_ST7789
+#include "../Src/libraries/_FT6336U.h"
 #include <SPI.h>
 
 #include "../Inc/custom_at.h"
